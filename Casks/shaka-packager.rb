@@ -1,7 +1,7 @@
 cask "shaka-packager" do
-  version ""
-  sha256 arm:   "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5",
-        intel:  "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5"
+  version "3.9.3"
+  sha256 arm:   "b3049e743451aab5c2cd7b1316a4ce055682c41effe06a49e2e6c95a9243d351",
+        intel:  "64f0fece6a5f80603d9f19b3adc70e626303feb63b459fd599132632b8e76420"
   arch arm: "arm64", intel: "x64"
 
   url "https://github.com/shaka-project/shaka-packager/releases/download/v#{version}/packager-osx-#{arch}"

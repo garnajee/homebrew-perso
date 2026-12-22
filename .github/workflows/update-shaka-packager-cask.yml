@@ -19,7 +19,12 @@ jobs:
       id: get_version
       run: |
         # Récupère la dernière version via l'API GitHub
+        json=$(curl -fsSL https://api.github.com/repos/shaka-project/shaka-packager/releases/latest)
         latest_version=$(echo "$json" | jq -r .tag_name | sed 's/^v//')
+        if [ -z "$latest_version" ] || [ "$latest_version" = "null" ]; then
+          echo "Could not determine latest version" >&2
+          exit 1
+        fi
         
         echo "LATEST_VERSION=$latest_version" >> $GITHUB_ENV
 
