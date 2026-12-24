@@ -17,15 +17,21 @@ jobs:
 
     - name: Get Latest Version
       id: get_version
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
-        # Récupère la dernière version via l'API GitHub
-        json=$(curl -fsSL https://api.github.com/repos/shaka-project/shaka-packager/releases/latest)
+        # Récupère la dernière version via l'API GitHub (authentifiée pour éviter les 403 de rate limit)
+        json=$(curl --fail-with-body --silent --show-error --location --retry 3 \
+          --header "Authorization: Bearer ${GH_TOKEN}" \
+          --header "Accept: application/vnd.github+json" \
+          --header "X-GitHub-Api-Version: 2022-11-28" \
+          https://api.github.com/repos/shaka-project/shaka-packager/releases/latest)
         latest_version=$(echo "$json" | jq -r .tag_name | sed 's/^v//')
         if [ -z "$latest_version" ] || [ "$latest_version" = "null" ]; then
           echo "Could not determine latest version" >&2
           exit 1
         fi
-        
+
         echo "LATEST_VERSION=$latest_version" >> $GITHUB_ENV
 
     - name: Check current version
